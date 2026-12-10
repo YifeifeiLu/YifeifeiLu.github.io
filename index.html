@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yifei Lu</title>
+<meta name="description" content="Yifei Lu, M.S. student in Biomedical Informatics at Washington University in St. Louis, working on AI agents for scientific discovery and multimodal graph learning.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2732%27 fill=%27%230f6e6a%27/%3E%3Ctext x=%2732%27 y=%2742%27 font-family=%27Arial,sans-serif%27 font-size=%2728%27 font-weight=%27700%27 fill=%27white%27 text-anchor=%27middle%27%3EYL%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --ink: #1f2933; --muted: #5f6b76; --accent: #0f6e6a; --accent-soft: #e6f2f1; --line: #e4e8eb; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: "Source Sans 3", "Segoe UI", Helvetica, Arial, sans-serif; color: var(--ink); font-size: 17px; line-height: 1.65; background: #fbfcfc; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* navigation: name on the left, sections on the right */
+  .nav { position: sticky; top: 0; z-index: 10; background: rgba(251,252,252,.94); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+  .nav .in { max-width: 980px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+  .nav .brand { font-weight: 700; color: var(--ink); font-size: 18px; padding: 12px 0; }
+  .nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 22px; }
+  .nav ul a { display: block; padding: 12px 0; color: var(--muted); font-size: 15px; font-weight: 600; }
+  .nav ul a:hover { color: var(--accent); text-decoration: none; }
+
+  /* profile header: banner with the photo overlapping its lower edge */
+  .banner { height: clamp(230px, 18vw, 340px); background: #9fb4c2 url(images/banner.jpg) center 75%/cover; }
+  .profile { max-width: 980px; margin: 0 auto; padding: 0 24px; display: flex; align-items: flex-end; gap: 28px; }
+  .avatar { width: 168px; height: 168px; margin-top: -84px; border-radius: 50%; border: 5px solid #fbfcfc; background: #dfe7ef center/cover;
+            box-shadow: 0 4px 16px rgba(0,0,0,.12); flex-shrink: 0; }
+  .who { padding-bottom: 8px; }
+  .who h1 { margin: 0; font-size: 34px; font-weight: 700; letter-spacing: .2px; }
+  .who .tag { color: var(--muted); font-size: 18px; margin: 2px 0 10px; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; }
+  .links a { display: inline-flex; align-items: center; gap: 6px; padding: 4px 14px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); font-size: 15px; font-weight: 600; }
+  .links a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+  .links svg { width: 16px; height: 16px; fill: currentColor; }
+
+  /* content */
+  .main { max-width: 980px; margin: 0 auto; padding: 10px 24px 40px; }
+  h2 { font-size: 15px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; color: var(--accent);
+       margin: 40px 0 14px; padding-bottom: 8px; border-bottom: 2px solid var(--accent-soft); scroll-margin-top: 64px; }
+  p { margin: 0 0 12px; }
+
+  h2 { display: flex; align-items: center; gap: 8px; }
+  h2 svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .entry { display: grid; grid-template-columns: 1fr auto 48px; grid-template-areas: "what when logo"; column-gap: 18px; align-items: start; margin-bottom: 16px; }
+  .entry.edu { grid-template-columns: 52px 1fr auto 48px; grid-template-areas: "deg what when logo"; }
+  .entry .deg { grid-area: deg; font-weight: 700; color: var(--accent); }
+  .entry .what { grid-area: what; }
+  .entry .when { grid-area: when; color: var(--muted); font-size: 15px; text-align: right; white-space: nowrap; }
+  .entry .logo { grid-area: logo; width: 48px; height: 48px; object-fit: contain; }
+  .entry .what b { font-weight: 600; }
+  .entry .what div { color: var(--muted); font-size: 15.5px; }
+
+  ul.news { margin: 0; padding: 0; list-style: none; }
+  ul.news li { margin-bottom: 8px; position: relative; padding-left: 100px; }
+  ul.news .d { position: absolute; left: 0; color: var(--muted); font-size: 15px; }
+
+  h2 .full { text-transform: none; letter-spacing: 0; font-weight: 400; font-size: 14px; color: var(--muted); }
+  .note { color: var(--muted); font-size: 14px; margin-bottom: 10px; }
+  .pub { scroll-margin-top: 64px; padding: 16px 18px; margin-bottom: 14px; background: #fff; border: 1px solid var(--line); border-radius: 10px; }
+  .pub .title { font-weight: 700; font-size: 17.5px; line-height: 1.4; margin-bottom: 4px; }
+  .pub .authors { font-size: 15.5px; color: #39434d; margin-bottom: 6px; }
+  .pub .me { font-weight: 700; }
+  .pub .venue { display: inline-block; background: var(--accent-soft); color: var(--accent); font-size: 14px; font-weight: 600; padding: 1px 10px; border-radius: 999px; }
+  .pub .plinks { font-size: 15px; margin-left: 8px; }
+  .pub .status { color: var(--muted); font-style: italic; font-size: 15px; }
+
+  footer { text-align: center; color: #8a949c; font-size: 13px; padding: 30px 24px 40px; border-top: 1px solid var(--line); margin-top: 30px; }
+
+  @media (max-width: 720px) {
+    .nav .in { flex-wrap: nowrap; gap: 16px; }
+    .nav ul { flex-wrap: nowrap; gap: 16px; overflow-x: auto; scrollbar-width: none; }
+    .nav ul::-webkit-scrollbar { display: none; }
+    .nav ul a { font-size: 14px; white-space: nowrap; }
+    .nav .brand { white-space: nowrap; font-size: 16px; }
+    .profile { flex-direction: column; align-items: center; text-align: center; }
+    .links { justify-content: center; }
+    .entry { grid-template-columns: 1fr 40px; grid-template-areas: "what logo" "when logo"; }
+    .entry.edu { grid-template-columns: 44px 1fr 40px; grid-template-areas: "deg what logo" "deg when logo"; }
+    .entry .when { text-align: left; }
+    .entry .logo { width: 40px; height: 40px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav"><div class="in">
+  <a class="brand" href="#">Yifei Lu</a>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#news">News</a></li>
+    <li><a href="#publications">Publications</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#teaching">Teaching</a></li>
+  </ul>
+</div></nav>
+
+<div class="banner"></div>
+<header class="profile">
+  <div class="avatar" style="background-image:url(images/avatar.jpg)"></div>
+  <div class="who">
+    <h1>Yifei Lu</h1>
+    <div class="tag">M.S. Student, Washington University in St. Louis</div>
+    <div class="links">
+      <a href="https://scholar.google.com/citations?view_op=list_works&amp;hl=en&amp;user=4M7aO7oAAAAJ"><svg viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zm-6.8 9.6V16c0 1.9 3 3.5 6.8 3.5s6.8-1.6 6.8-3.5v-3.4L12 16.3l-6.8-3.7z"/></svg>Google Scholar</a>
+      <a href="https://github.com/YifeifeiLu"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>GitHub</a>
+      <a href="mailto:lyifei@wustl.edu"><svg viewBox="0 0 24 24"><path d="M2 5h20v14H2V5zm2 2v.5l8 5 8-5V7H4zm16 2.8-8 5-8-5V17h16V9.8z"/></svg>Email</a>
+      <a href="cv/CV_Yifei_Lu.pdf"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6V2zm8 1.5V8h4.5L14 3.5zM8 12v2h10v-2H8zm0 4v2h10v-2H8z"/></svg>CV</a>
+    </div>
+  </div>
+</header>
+
+<div class="main">
+
+  <h2 id="about"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>About</h2>
+  <p>I am an M.S. student in Biomedical Informatics at <a href="https://washu.edu/">Washington University in St. Louis</a>, where I work as a research assistant with <a href="https://fuhailiailab.github.io">Prof. Fuhai Li</a>. I received my B.S. from <a href="https://www.zju.edu.cn/english/">Zhejiang University</a>, where I completed my undergraduate thesis with <a href="https://bis.zju.edu.cn/binfo/members/chen_ming.htm">Prof. Ming Chen</a>.</p>
+  <p>My research focuses on <b>AI agents for scientific discovery</b> and <b>multimodal graph learning</b>, with applications in rare diseases, aging, and diabetes.</p>
+  <p><b>I am applying to Computer Science Ph.D. programs for Fall 2027.</b></p>
+
+  <h2 id="research"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/></svg>Research</h2>
+  <p><b>AI agents for scientific discovery.</b> I lead the design of a multi-agent system for lysosomal storage disease research. Its omics, literature, and expert agents turn researchers' questions into reports with citations and testable hypotheses. I am particularly interested in how agents interpret intermediate results and revise their plans with less step-by-step human guidance.</p>
+  <p><b>Multimodal graph learning.</b> I train graph neural networks that integrate omics data with clinical phenotypes, including sex-stratified classifiers for familial longevity, and combine graph and text models to predict new links in a biomedical knowledge graph.</p>
+
+  <h2 id="news"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></svg>News</h2>
+  <ul class="news">
+    <li><span class="d">Feb. 2026</span>Joined <a href="https://fuhailiailab.github.io">Prof. Fuhai Li's lab</a> as a research assistant.</li>
+    <li><span class="d">Aug. 2025</span>Started my M.S. in Biomedical Informatics at Washington University in St. Louis.</li>
+    <li><span class="d">Jun. 2025</span>Graduated from Zhejiang University with a B.S. degree.</li>
+    <li><span class="d">Mar. 2025</span>Released <a href="https://bis.zju.edu.cn/agencrna">AGEncRNA</a>, a database of age-associated non-coding RNAs in human peripheral blood mononuclear cells.</li>
+  </ul>
+
+  <h2 id="publications"><svg viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h7"/></svg>Publications and Manuscripts<span class="full">(Full list: <a href="https://scholar.google.com/citations?view_op=list_works&amp;hl=en&amp;user=4M7aO7oAAAAJ">Google Scholar</a>)</span></h2>
+  <div class="note">* Co-first authors; † Author order and co-first authorship reflect the revised manuscripts.</div>
+
+  <div class="pub" id="pub-omnicell"><div>
+    <div class="title">OmniCellAgent: An AI Scientist for Omic-Driven Scientific Discovery</div>
+    <div class="authors">D.&nbsp;Huang*, H.&nbsp;Li*, <span class="me">Y.&nbsp;Lu*</span>, K.&nbsp;Fang*, W.&nbsp;Li*, H.&nbsp;Zhang*, …, F.&nbsp;Li</div>
+    <span class="status">In revision at Advanced Science, 2026†</span><span class="plinks">[<a href="https://github.com/FuhaiLiAiLab/OmniCellAgent">Code</a>]</span></div></div>
+
+  <div class="pub" id="pub-gig"><div>
+    <div class="title">Omics-Graph in Phenotype-Graph (GiG): A novel graph AI framework for integrating and interpreting medical and omics data</div>
+    <div class="authors">H.&nbsp;Zhang*, <span class="me">Y.&nbsp;Lu*</span>, K.&nbsp;Fang*, Z.&nbsp;Xu, V.&nbsp;A.&nbsp;Moghaddam, P.&nbsp;An, S.&nbsp;Jin, M.&nbsp;Wojczynski, M.&nbsp;Province, F.&nbsp;Li</div>
+    <span class="status">Revised manuscript under review at Scientific Reports, 2026†</span><span class="plinks">[<a href="https://github.com/FuhaiLiAiLab/Graph_in_Graph">Code</a>]</span></div></div>
+
+  <div class="pub" id="pub-agencrna"><div>
+    <div class="title">AGEncRNA: a database of age-associated non-coding RNAs in human peripheral blood mononuclear cells</div>
+    <div class="authors">K.&nbsp;Fang*, <span class="me">Y.&nbsp;Lu*</span>, C.&nbsp;Feng, S.&nbsp;Zhang, S.&nbsp;Li, Y.&nbsp;Hu, M.&nbsp;Chen</div>
+    <span class="status">Revised manuscript under review at Database (Oxford), 2026</span><span class="plinks">[<a href="https://bis.zju.edu.cn/agencrna">Website</a>] [<a href="https://github.com/rnajjj/AGEncRNA">Code</a>]</span></div></div>
+
+  <div class="pub" id="pub-continuum"><div>
+    <div class="title">ContinuumCellAgent: A Framework-Guided Agent for Long-Horizon Scientific Research</div>
+    <div class="authors">H.&nbsp;Li, <span class="me">Y.&nbsp;Lu</span>, K.&nbsp;Fang, Z.&nbsp;Xu, F.&nbsp;Li</div>
+    <span class="venue">bioRxiv, 2026</span><span class="plinks">[<a href="https://doi.org/10.64898/2026.06.15.732409">Paper</a>]</span></div></div>
+
+  <div class="pub" id="pub-comamonas"><div>
+    <div class="title"><i>Comamonas resistens</i> sp. nov. and <i>Pseudomonas triclosanedens</i> sp. nov., two members of the phylum Pseudomonadota isolated from the wastewater treatment system of a pharmaceutical factory</div>
+    <div class="authors">Y.&nbsp;Yin, J.&nbsp;Han, H.&nbsp;Wu, <span class="me">Y.&nbsp;Lu</span>, X.&nbsp;Bao, Z.&nbsp;Lu</div>
+    <span class="venue">International Journal of Systematic and Evolutionary Microbiology, 2024</span><span class="plinks">[<a href="https://doi.org/10.1099/ijsem.0.006222">Paper</a>]</span></div></div>
+
+  <h2 id="education"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg>Education</h2>
+  <div class="entry edu"><div class="deg">M.S.</div><div class="what"><b>Washington University in St. Louis</b>, St. Louis, MO<div>M.S. in Biomedical Informatics</div></div><div class="when">Aug. 2025 – May 2027<br>(expected)</div><img class="logo" src="images/washu.png" alt="WashU"></div>
+  <div class="entry edu"><div class="deg">B.S.</div><div class="what"><b>Zhejiang University</b>, Hangzhou, China<div>B.S. in Biological Science</div></div><div class="when">Sep. 2021 – Jun. 2025</div><img class="logo" src="images/zju.png" alt="ZJU"></div>
+
+  <h2 id="experience"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/></svg>Research Experience</h2>
+  <div class="entry"><div class="what"><b>FuhaiLiAI Lab, Washington University in St. Louis</b>, St. Louis, MO<div>Research Assistant; PI: Fuhai Li</div></div><div class="when">Feb. 2026 – Present</div><img class="logo" src="images/washu.png" alt="WashU"></div>
+  <div class="entry"><div class="what"><b>Zhejiang University</b>, Hangzhou, China<div>Undergraduate Researcher (B.S. Thesis); PI: Ming Chen</div></div><div class="when">Aug. 2024 – Jun. 2025</div><img class="logo" src="images/zju.png" alt="ZJU"></div>
+
+  <h2 id="teaching"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M8 20l4-4 4 4"/></svg>Teaching</h2>
+  <div class="entry"><div class="what"><b>Washington University in St. Louis</b>, St. Louis, MO<div>Graduate TA, R and Python for Biomedical Sciences</div></div><div class="when">Aug. 2026 – Nov. 2026</div><img class="logo" src="images/washu.png" alt="WashU"></div>
+
+</div>
+
+<footer>Last updated: December 2026. Layout adapted from <a href="https://wanjiazhao1203.github.io/">Wanjia Zhao's website</a>.</footer>
+</body>
+</html>
