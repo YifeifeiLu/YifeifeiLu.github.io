@@ -61,6 +61,11 @@
   h2 .full { text-transform: none; letter-spacing: 0; font-weight: 400; font-size: 14px; color: var(--muted); }
   .note { color: var(--muted); font-size: 14px; margin-bottom: 10px; }
   .pub { scroll-margin-top: 64px; padding: 16px 18px; margin-bottom: 14px; background: #fff; border: 1px solid var(--line); border-radius: 10px; }
+  .pub { display: grid; grid-template-columns: 210px 1fr; gap: 18px; align-items: start; }
+  .pub .thumb { width: 210px; height: 130px; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: #fff; display: flex; align-items: center; justify-content: center; }
+  .pub .thumb img { width: 100%; height: 100%; object-fit: contain; }
+  .pub .thumb.ph { color: var(--muted); font-size: 13px; background: #f3f5f7; }
+  @media (max-width: 700px) { .pub { grid-template-columns: 1fr; } .pub .thumb { width: 100%; height: 170px; } }
   .pub .title { font-weight: 700; font-size: 17.5px; line-height: 1.4; margin-bottom: 4px; }
   .pub .authors { font-size: 15.5px; color: #39434d; margin-bottom: 6px; }
   .pub .me { font-weight: 700; }
@@ -137,27 +142,27 @@
   <h2 id="publications"><svg viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h7"/></svg>Publications and Manuscripts<span class="full">(Full list: <a href="https://scholar.google.com/citations?view_op=list_works&amp;hl=en&amp;user=4M7aO7oAAAAJ">Google Scholar</a>)</span></h2>
   <div class="note">* Co-first authors; † Author order and co-first authorship reflect the revised manuscripts.</div>
 
-  <div class="pub" id="pub-omnicell"><div>
+  <div class="pub" id="pub-omnicell"><div class="thumb"><img src="images/pubs/oca.jpg" alt="OmniCellAgent architecture"></div><div>
     <div class="title">OmniCellAgent: An AI Scientist for Omic-Driven Scientific Discovery</div>
     <div class="authors">D.&nbsp;Huang*, H.&nbsp;Li*, <span class="me">Y.&nbsp;Lu*</span>, K.&nbsp;Fang*, W.&nbsp;Li*, H.&nbsp;Zhang*, …, F.&nbsp;Li</div>
     <span class="status">In revision at Advanced Science, 2026†</span><span class="plinks">[<a href="https://github.com/FuhaiLiAiLab/OmniCellAgent">Code</a>]</span></div></div>
 
-  <div class="pub" id="pub-gig"><div>
+  <div class="pub" id="pub-gig"><div class="thumb"><img src="images/pubs/gig.jpg" alt="GiG model architecture"></div><div>
     <div class="title">Omics-Graph in Phenotype-Graph (GiG): A novel graph AI framework for integrating and interpreting medical and omics data</div>
     <div class="authors">H.&nbsp;Zhang*, <span class="me">Y.&nbsp;Lu*</span>, K.&nbsp;Fang*, Z.&nbsp;Xu, V.&nbsp;A.&nbsp;Moghaddam, P.&nbsp;An, S.&nbsp;Jin, M.&nbsp;Wojczynski, M.&nbsp;Province, F.&nbsp;Li</div>
     <span class="status">Revised manuscript under review at Scientific Reports, 2026†</span><span class="plinks">[<a href="https://github.com/FuhaiLiAiLab/Graph_in_Graph">Code</a>]</span></div></div>
 
-  <div class="pub" id="pub-agencrna"><div>
+  <div class="pub" id="pub-agencrna"><div class="thumb"><img src="images/pubs/agencrna.jpg" alt="AGEncRNA workflow"></div><div>
     <div class="title">AGEncRNA: a database of age-associated non-coding RNAs in human peripheral blood mononuclear cells</div>
     <div class="authors">K.&nbsp;Fang*, <span class="me">Y.&nbsp;Lu*</span>, C.&nbsp;Feng, S.&nbsp;Zhang, S.&nbsp;Li, Y.&nbsp;Hu, M.&nbsp;Chen</div>
     <span class="status">Revised manuscript under review at Database (Oxford), 2026</span><span class="plinks">[<a href="https://bis.zju.edu.cn/agencrna">Website</a>] [<a href="https://github.com/rnajjj/AGEncRNA">Code</a>]</span></div></div>
 
-  <div class="pub" id="pub-continuum"><div>
+  <div class="pub" id="pub-continuum"><div class="thumb"><img src="images/pubs/continuum.jpg" alt="ContinuumCellAgent workflow"></div><div>
     <div class="title">ContinuumCellAgent: A Framework-Guided Agent for Long-Horizon Scientific Research</div>
     <div class="authors">H.&nbsp;Li, <span class="me">Y.&nbsp;Lu</span>, K.&nbsp;Fang, Z.&nbsp;Xu, F.&nbsp;Li</div>
     <span class="venue">bioRxiv, 2026</span><span class="plinks">[<a href="https://doi.org/10.64898/2026.06.15.732409">Paper</a>]</span></div></div>
 
-  <div class="pub" id="pub-comamonas"><div>
+  <div class="pub" id="pub-comamonas"><div class="thumb"><img src="images/pubs/comamonas.jpg" alt="Phylogenetic tree"></div><div>
     <div class="title"><i>Comamonas resistens</i> sp. nov. and <i>Pseudomonas triclosanedens</i> sp. nov., two members of the phylum Pseudomonadota isolated from the wastewater treatment system of a pharmaceutical factory</div>
     <div class="authors">Y.&nbsp;Yin, J.&nbsp;Han, H.&nbsp;Wu, <span class="me">Y.&nbsp;Lu</span>, X.&nbsp;Bao, Z.&nbsp;Lu</div>
     <span class="venue">International Journal of Systematic and Evolutionary Microbiology, 2024</span><span class="plinks">[<a href="https://doi.org/10.1099/ijsem.0.006222">Paper</a>]</span></div></div>
